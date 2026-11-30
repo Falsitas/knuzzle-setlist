@@ -22,7 +22,7 @@ export default function ReviewsPage() {
     <main className="mx-auto w-full max-w-md px-5 pb-16 pt-6">
       <BackLink />
 
-      <section aria-labelledby="review-event-title" className="rounded-3xl border bg-card px-5 pb-6 pt-5">
+      <section aria-labelledby="review-event-title" className="rounded-3xl border bg-card/85 px-5 pb-6 pt-5">
         <header className="mb-4 rounded-2xl bg-background/70 px-5 py-6">
           <h1 id="review-event-title" className="text-3xl font-bold text-primary">
             너도 즐겼잖아?

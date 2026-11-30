@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR } from "next/font/google";
+import { CandleLight } from "@/components/candle-light";
 import { show } from "@/features/setlist/data";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={cn("dark h-full antialiased", notoSansKr.variable)}
     >
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        <CandleLight />
+        {children}
+      </body>
     </html>
   );
 }
