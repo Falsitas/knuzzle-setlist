@@ -1,6 +1,7 @@
-import { Gift, Music, Music2 } from "lucide-react";
+import { Music, Music2 } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { NavCard } from "@/components/nav-card";
+import { ReviewEventCard } from "@/features/comments/components/review-event-card";
 import { show } from "@/features/setlist/data";
 import { parts } from "@/features/setlist/parts";
 
@@ -27,13 +28,7 @@ export default function HomePage() {
             description={part.description ?? `${part.title} 공연곡 확인하기`}
           />
         ))}
-        <NavCard
-          href="/reviews"
-          icon={Gift}
-          variant="primary"
-          title="공연 후기 EVENT"
-          description="후기를 남기고 선물도 받아가세요!"
-        />
+        <ReviewEventCard />
       </nav>
     </main>
   );

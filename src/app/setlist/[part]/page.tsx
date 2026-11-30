@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ReviewEventCard } from "@/features/comments/components/review-event-card";
 import { SetlistHeading } from "@/features/setlist/components/setlist-heading";
 import { SongList } from "@/features/setlist/components/song-list";
 import { show } from "@/features/setlist/data";
@@ -44,22 +43,15 @@ function PartContent({ param }: { param: string }) {
   const part = getPart(param);
   if (!part) notFound();
 
-  const next = parts.find((p) => p.number === part.number + 1);
-
   return (
     <>
       <SetlistHeading partTitle={part.title} subtitle={show.title} />
 
       <SongList songs={part.songs} />
 
-      <nav aria-label="다음 페이지" className="mt-10">
-        <Button asChild size="lg" variant={next ? "outline" : "default"} className="w-full">
-          {next ? (
-            <Link href={next.href}>{next.title} 셋리스트</Link>
-          ) : (
-            <Link href="/reviews">공연 후기 남기기</Link>
-          )}
-        </Button>
+      {/* 셋리스트를 본 뒤 후기 이벤트로 (대문과 같은 버튼) */}
+      <nav aria-label="공연 후기" className="mt-10">
+        <ReviewEventCard />
       </nav>
     </>
   );
