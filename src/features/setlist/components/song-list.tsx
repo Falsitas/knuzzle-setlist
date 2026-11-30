@@ -1,19 +1,26 @@
 import type { Song } from "../types";
 
-/** 한 부의 곡 목록. 번호는 1부터 시작합니다. */
+/** 한 부의 곡 목록. 번호는 1부터 시작합니다. 폰트는 포스터에 맞춘 손글씨(fonts.ts). */
 export function SongList({ songs }: { songs: Song[] }) {
   return (
-    <ol>
+    <ol className="space-y-1">
       {songs.map((song, i) => (
-        <li key={`${i}-${song.title}`} className="flex items-baseline gap-4 border-b py-3.5">
-          {/* Playfair 기본 숫자는 높이가 들쭉날쭉한 old-style 라서 lining 으로 맞춤 */}
-          <span className="w-6 shrink-0 text-right font-heading text-sm lining-nums tabular-nums text-primary">
-            {String(i + 1).padStart(2, "0")}
+        <li key={`${i}-${song.title}`} className="flex items-baseline gap-3 py-1.5">
+          {/* 포스터처럼 번호는 살짝 기울임 */}
+          <span className="w-9 shrink-0 font-setlist-title text-xl italic text-primary">
+            {String(i + 1).padStart(2, "0")}.
           </span>
           <span className="flex-1">
-            <span className="block text-base">{song.title}</span>
+            <span className="font-setlist-title text-2xl leading-tight">{song.title}</span>
+            {song.artist && (
+              <span className="ml-2 font-setlist-note text-base text-muted-foreground">
+                - {song.artist}
+              </span>
+            )}
             {song.note && (
-              <span className="block text-xs text-muted-foreground">{song.note}</span>
+              <span className="block font-setlist-note text-sm text-muted-foreground">
+                {song.note}
+              </span>
             )}
           </span>
         </li>

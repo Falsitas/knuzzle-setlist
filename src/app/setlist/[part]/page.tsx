@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
-import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { SetlistHeading } from "@/features/setlist/components/setlist-heading";
 import { SongList } from "@/features/setlist/components/song-list";
 import { show } from "@/features/setlist/data";
+import { setlistFontVariables } from "@/features/setlist/fonts";
 import { getPart, parts } from "@/features/setlist/parts";
 
 // 1부, 2부… 페이지를 빌드 시점에 미리 만들어 둡니다.
@@ -23,7 +25,7 @@ export async function generateMetadata({
 
 export default function SetlistPartPage({ params }: PageProps<"/setlist/[part]">) {
   return (
-    <main className="mx-auto w-full max-w-md px-5 pb-16 pt-6">
+    <main className={cn("mx-auto w-full max-w-md px-5 pb-16 pt-6", setlistFontVariables)}>
       <BackLink />
       {/*
         URL 값(params)은 Suspense 안에서 읽습니다 (Cache Components 규칙).
@@ -46,9 +48,7 @@ function PartContent({ param }: { param: string }) {
 
   return (
     <>
-      <PageHeader eyebrow="Setlist" title={`${part.title} 셋리스트`}>
-        <p>{show.title}</p>
-      </PageHeader>
+      <SetlistHeading partTitle={part.title} subtitle={show.title} />
 
       <SongList songs={part.songs} />
 
