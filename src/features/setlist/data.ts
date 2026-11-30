@@ -11,7 +11,7 @@
 import type { SetlistSection, Show } from "./types";
 
 export const show: Show = {
-  title: "2026 너즐 연말 공연",
+  title: "",
   date: "2026.12.05 (토) 19:00",
   venue: "퍼플노이즈라이브홀",
 };
