@@ -59,12 +59,12 @@ src/
 
 - Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com) **Sera** 스타일 (Radix 기반, `components.json`)
 - 컴포넌트 추가: `npx shadcn@latest add <이름>` (예: `dialog`, `sonner`)
-- Sera 기본 폰트는 영문 전용이라, 한글은 Noto Sans KR(본문) / Noto Serif KR(제목)으로 이어지게 했습니다.
+- 사이트 기본 폰트는 **Noto Sans KR** 하나 (제목·본문·버튼, 영문·숫자 포함). `src/app/layout.tsx`
 - 셋리스트 페이지만 포스터와 비슷한 손글씨 폰트를 씁니다 (`src/features/setlist/fonts.ts`)
   - 곡 제목·번호: Yeon Sung / 아티스트·메모: Gaegu / "SETLIST": Permanent Marker
+  - Tailwind 클래스: `font-setlist-title`, `font-setlist-note`, `font-setlist-display`
 - 모든 폰트는 `next/font` 로 빌드 시 내려받아 사이트에 함께 배포됩니다 (`/_next/static/media`).
   접속 기기에 폰트가 없어도, Google 서버 연결 없이 항상 같은 폰트로 보입니다.
-  - Tailwind 클래스: `font-setlist-title`, `font-setlist-note`, `font-setlist-display`
 
 ## 로컬 실행
 

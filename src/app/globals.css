@@ -55,10 +55,10 @@
 }
 
 @theme inline {
-  /* 영문 폰트 → 한글 폰트 → 시스템 폰트 순서 */
-  --font-sans: var(--font-noto-sans), var(--font-noto-sans-kr), system-ui,
-    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-heading: var(--font-playfair), var(--font-noto-serif-kr), serif;
+  /* 사이트 기본 폰트: 제목(font-heading)·본문(font-sans) 모두 Noto Sans KR */
+  --font-sans: var(--font-noto-sans-kr), system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-heading: var(--font-sans);
 
   /* 셋리스트 페이지 전용 손글씨 (src/features/setlist/fonts.ts) */
   --font-setlist-title: var(--font-yeon-sung), var(--font-noto-sans-kr), cursive;
