@@ -17,8 +17,9 @@ export function SongList({ songs }: { songs: Song[] }) {
                 - {song.artist}
               </span>
             )}
+            {/* note 에 \n 을 넣으면 줄이 나뉩니다 (멤버 포지션 여러 줄 등) */}
             {song.note && (
-              <span className="block font-setlist-note text-sm text-muted-foreground">
+              <span className="mt-0.5 block whitespace-pre-line font-setlist-note text-sm leading-snug text-muted-foreground">
                 {song.note}
               </span>
             )}
