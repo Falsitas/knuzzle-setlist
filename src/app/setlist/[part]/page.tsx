@@ -49,9 +49,9 @@ function PartContent({ param }: { param: string }) {
 
       <SongList songs={part.songs} />
 
-      {/* 셋리스트를 본 뒤 후기 이벤트로 (대문과 같은 버튼) */}
+      {/* 셋리스트를 본 뒤 후기 이벤트로 (대문과 같은 버튼, 아이콘만 촛불) */}
       <nav aria-label="공연 후기" className="mt-10">
-        <ReviewEventCard />
+        <ReviewEventCard icon="candle" />
       </nav>
     </>
   );

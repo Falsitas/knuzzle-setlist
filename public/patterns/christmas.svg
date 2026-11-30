@@ -5,7 +5,7 @@
     배치:  양말    트리      선물
            눈송이  오너먼트   종
            별     지팡이사탕  호랑가시나무
-    촛불은 패턴에 넣지 않고, 화면에 하나만 고정해서 따로 그립니다 (src/components/candle-light.tsx).
+    촛불은 셋리스트 페이지의 후기 버튼 아이콘으로 따로 씁니다 (src/components/candle-icon.tsx).
     밝기는 맨 아래 <g opacity> 값으로 조절합니다.
   -->
   <defs>

@@ -1,6 +1,10 @@
+import type { ComponentType, SVGProps } from "react";
 import Link from "next/link";
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+/** lucide 아이콘이나 직접 그린 아이콘(예: CandleIcon) 모두 받을 수 있는 형태 */
+export type NavCardIcon = ComponentType<SVGProps<SVGSVGElement> & { strokeWidth?: number | string }>;
 
 /**
  * 대문 페이지의 큰 이동 버튼.
@@ -17,7 +21,7 @@ export function NavCard({
   variant = "outline",
 }: {
   href: string;
-  icon: LucideIcon;
+  icon: NavCardIcon;
   title: string;
   description?: string;
   variant?: "outline" | "primary";

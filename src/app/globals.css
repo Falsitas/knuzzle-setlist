@@ -127,43 +127,20 @@
 }
 
 /*
- * 화면에 하나만 고정되는 촛불 (src/components/candle-light.tsx)
- * - 가로: 본문 영역(최대 448px)의 오른쪽 끝에서 안쪽으로. 폰에서는 화면 오른쪽, 넓은 화면에서는 본문 오른쪽.
- * - 세로: 화면 높이의 55% 지점 (모서리를 피하고 늘 눈에 들어오는 높이)
- * - 크기는 width 로 조절 (높이는 비율대로)
+ * 촛불 아이콘의 불꽃 일렁임 (src/components/candle-icon.tsx)
+ * "동작 줄이기" 설정을 켠 기기에서는 멈춰 있습니다.
  */
-.candle-light {
-  position: fixed;
-  z-index: -1;
-  pointer-events: none;
-  width: 64px;
-  top: 55%;
-  left: calc(50% + min(50vw, 224px) - 76px);
-  transform: translateY(-50%);
-}
-.candle-light svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.candle-light__flame {
+.candle-icon__flame {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .candle-light__flame {
+  .candle-icon__flame {
     animation: candle-flicker 2.4s ease-in-out infinite;
-  }
-  .candle-light__glow {
-    animation: candle-glow 2.4s ease-in-out infinite;
   }
 }
 @keyframes candle-flicker {
-  0%, 100% { transform: rotate(-2deg) scale(1, 1); }
-  30% { transform: rotate(1.5deg) scale(0.96, 1.05); }
-  60% { transform: rotate(-1deg) scale(1.03, 0.97); }
-}
-@keyframes candle-glow {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 1; }
+  0%, 100% { transform: rotate(-3deg) scale(1, 1); }
+  30% { transform: rotate(2deg) scale(0.94, 1.07); }
+  60% { transform: rotate(-1.5deg) scale(1.04, 0.96); }
 }
