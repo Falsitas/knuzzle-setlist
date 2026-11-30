@@ -14,8 +14,16 @@
 | `src/app/actions.ts` | 댓글 등록 Server Action (입력값 검증) |
 | `src/lib/comments.ts` | 댓글 DB 로직. 나중에 백엔드를 분리하면 이 파일만 교체 |
 | `src/lib/db.ts` | Postgres 연결 |
-| `src/app/globals.css` | 색 테마 (`@theme` 의 색상값) |
+| `src/app/globals.css` | 색 테마 (`:root` 의 shadcn 색 변수, 검정 + 주황) |
+| `src/app/layout.tsx` | 폰트 (영문 Sera 폰트 + 한글 Noto Sans KR / Noto Serif KR) |
+| `src/components/ui/*` | shadcn/ui 컴포넌트 (Sera 스타일, 직접 수정 가능) |
 | `db/schema.sql` | 댓글 테이블 생성 SQL |
+
+## UI
+
+- Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com) **Sera** 스타일 (Radix 기반, `components.json`)
+- 컴포넌트 추가: `npx shadcn@latest add <이름>` (예: `dialog`, `sonner`)
+- Sera 기본 폰트는 영문 전용이라, 한글은 Noto Sans KR(본문) / Noto Serif KR(제목)으로 이어지게 했습니다.
 
 ## 로컬 실행
 

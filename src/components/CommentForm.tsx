@@ -2,6 +2,10 @@
 
 import { useActionState } from "react";
 import { addComment, type CommentFormState } from "@/app/actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 const INSTAGRAM_ID_MAX = 30;
 const CONTENT_MAX = 500;
@@ -16,14 +20,15 @@ export function CommentForm() {
   const [state, formAction, pending] = useActionState(addComment, initialState);
 
   return (
-    <form key={state.key} action={formAction} className="space-y-5">
-      <div>
-        <label htmlFor="instagramId" className="mb-2 block text-sm font-semibold">
-          인스타그램 아이디
-        </label>
-        <div className="flex items-center rounded-md border border-line bg-surface focus-within:border-accent">
-          <span aria-hidden="true" className="pl-3 text-base text-accent">@</span>
-          <input
+    <form key={state.key} action={formAction} className="space-y-8">
+      <div className="space-y-2">
+        <Label htmlFor="instagramId">인스타그램 아이디</Label>
+        {/* Sera 의 밑줄형 입력칸 앞에 @ 를 붙이기 위해 밑줄을 바깥 div 로 옮김 */}
+        <div className="flex items-center border-b border-input transition-colors focus-within:border-ring">
+          <span aria-hidden="true" className="pr-1 text-base text-primary">
+            @
+          </span>
+          <Input
             id="instagramId"
             name="instagramId"
             defaultValue={state.fields.instagramId}
@@ -34,24 +39,21 @@ export function CommentForm() {
             autoCorrect="off"
             spellCheck={false}
             inputMode="email"
-            className="w-full bg-transparent px-1 py-3 pr-3 text-base placeholder:text-muted focus:outline-none"
+            className="border-b-transparent focus-visible:border-b-transparent"
           />
         </div>
       </div>
 
-      <div>
-        <label htmlFor="content" className="mb-2 block text-sm font-semibold">
-          댓글
-        </label>
-        <textarea
+      <div className="space-y-2">
+        <Label htmlFor="content">댓글</Label>
+        <Textarea
           id="content"
           name="content"
           defaultValue={state.fields.content}
           placeholder="공연 어땠나요?"
           maxLength={CONTENT_MAX}
           required
-          rows={6}
-          className="w-full resize-none rounded-md border border-line bg-surface px-3 py-3 text-base leading-relaxed placeholder:text-muted focus:border-accent focus:outline-none"
+          className="min-h-32"
         />
       </div>
 
@@ -61,18 +63,14 @@ export function CommentForm() {
       </div>
 
       {state.message && (
-        <p aria-live="polite" className="text-sm text-accent">
+        <p aria-live="polite" className="text-sm text-destructive">
           {state.message}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="block w-full rounded-xl bg-accent py-3 text-center text-sm font-semibold text-black transition-colors active:bg-accent-strong disabled:opacity-50"
-      >
+      <Button type="submit" size="lg" disabled={pending} className="w-full">
         {pending ? "등록 중…" : "등록"}
-      </button>
+      </Button>
     </form>
   );
 }

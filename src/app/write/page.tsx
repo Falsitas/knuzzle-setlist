@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { show } from "@/data/setlist";
 import { CommentForm } from "@/components/CommentForm";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
   title: `댓글 쓰기 · ${show.title}`,
@@ -11,16 +15,20 @@ export const metadata: Metadata = {
 export default function WritePage() {
   return (
     <main className="mx-auto w-full max-w-md px-5 pb-16 pt-6">
-      <Link href="/#comments" className="inline-block py-2 text-sm text-muted">
-        ← 셋리스트로 돌아가기
-      </Link>
+      <Button asChild variant="ghost" size="sm" className="-ml-4 text-muted-foreground">
+        <Link href="/#comments">
+          <ArrowLeft data-icon="inline-start" />
+          셋리스트로
+        </Link>
+      </Button>
 
-      <header className="mb-8 mt-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-          Comment
-        </p>
-        <h1 className="mt-2 text-2xl font-bold leading-tight">댓글 쓰기</h1>
-        <p className="mt-2 text-sm text-muted">{show.title}</p>
+      <header className="mb-10 mt-6">
+        <Badge className="text-primary">Comment</Badge>
+        <h1 className="mt-3 font-heading text-4xl font-semibold leading-tight">
+          댓글 쓰기
+        </h1>
+        <Separator className="my-5 bg-primary" />
+        <p className="text-sm text-muted-foreground">{show.title}</p>
       </header>
 
       <CommentForm />
