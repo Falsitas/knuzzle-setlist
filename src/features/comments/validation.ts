@@ -4,18 +4,20 @@
  */
 
 export const COMMENT_LIMITS = {
-  instagramId: 30,
-  content: 500,
+  nickname: 20,
+  favoriteSong: 100,
+  content: 1000,
 } as const;
 
-/**
- * 인스타그램 아이디 정리 + 검사.
- * 앞의 @ 와 공백을 지우고 소문자로 바꾼 뒤, 인스타 규칙(영문/숫자/./_, 30자 이내,
- * 마침표로 시작·끝나거나 연속 불가)에 맞으면 반환하고 아니면 null.
- */
-export function normalizeInstagramId(raw: string): string | null {
-  const id = raw.trim().replace(/^@+/, "").toLowerCase();
-  if (!/^[a-z0-9._]{1,30}$/.test(id)) return null;
-  if (id.startsWith(".") || id.endsWith(".") || id.includes("..")) return null;
-  return id;
+/** 04. 공연 후기 SNS 게시 동의 선택지 */
+export const SNS_CONSENT_OPTIONS = [
+  { value: "anonymous", label: "익명으로 게시하는 것에 동의합니다." },
+  { value: "with_nickname", label: "닉네임과 함께 게시하는 것에 동의합니다." },
+  { value: "none", label: "게시를 원하지 않습니다." },
+] as const;
+
+export type SnsConsent = (typeof SNS_CONSENT_OPTIONS)[number]["value"];
+
+export function isSnsConsent(value: string): value is SnsConsent {
+  return SNS_CONSENT_OPTIONS.some((o) => o.value === value);
 }

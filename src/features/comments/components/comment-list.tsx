@@ -1,5 +1,6 @@
+import { Music } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import { isUsingMemoryStore, listComments } from "../service";
+import { isUsingMemoryStore, listPublicComments } from "../service";
 
 const dateFormat = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
@@ -11,14 +12,16 @@ const dateFormat = new Intl.DateTimeFormat("ko-KR", {
   hour12: false,
 });
 
+/** 남겨진 후기 목록. SNS 게시에 동의한 후기만 보입니다 (service.ts 참고). */
 export async function CommentList() {
-  const comments = await listComments();
+  const comments = await listPublicComments();
 
   return (
     <>
-      <h2 id="reviews-heading" className="font-heading text-2xl font-semibold">
-        후기 <span className="text-primary">{comments.length}</span>
+      <h2 id="reviews-heading" className="text-2xl font-bold">
+        남겨진 후기 <span className="text-primary">{comments.length}</span>
       </h2>
+      <p className="mt-1 text-sm text-muted-foreground">SNS 게시에 동의한 후기만 보여요.</p>
       <Separator className="mt-4" />
 
       {isUsingMemoryStore() && (
@@ -28,22 +31,13 @@ export async function CommentList() {
       )}
 
       {comments.length === 0 ? (
-        <p className="py-8 text-center text-sm text-muted-foreground">
-          첫 후기를 남겨보세요.
-        </p>
+        <p className="py-8 text-center text-sm text-muted-foreground">첫 후기를 남겨보세요.</p>
       ) : (
         <ul>
           {comments.map((c) => (
-            <li key={c.id} className="border-b py-4">
+            <li key={c.id} className="flex flex-col gap-1.5 border-b py-4">
               <div className="flex items-baseline justify-between gap-3">
-                <a
-                  href={`https://www.instagram.com/${c.instagramId}/`}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="truncate text-sm font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  @{c.instagramId}
-                </a>
+                <span className="truncate text-sm font-semibold text-primary">{c.displayName}</span>
                 <time
                   dateTime={c.createdAt.toISOString()}
                   className="shrink-0 text-xs tabular-nums text-muted-foreground"
@@ -51,9 +45,13 @@ export async function CommentList() {
                   {dateFormat.format(c.createdAt)}
                 </time>
               </div>
-              <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed">
-                {c.content}
-              </p>
+              {c.favoriteSong && (
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <Music aria-hidden="true" className="size-3.5 text-primary" />
+                  {c.favoriteSong}
+                </span>
+              )}
+              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{c.content}</p>
             </li>
           ))}
         </ul>

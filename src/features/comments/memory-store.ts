@@ -9,7 +9,7 @@ import type { Comment, NewComment } from "./types";
 type StoredComment = Comment & { pageSlug: string };
 
 const globalForMemory = globalThis as unknown as {
-  memoryComments?: StoredComment[];
+  memoryReviews?: StoredComment[];
   memoryNextId?: number;
 };
 
@@ -17,29 +17,34 @@ function store() {
   if (process.env.NODE_ENV === "production") {
     throw new Error("DATABASE_URL 환경변수가 설정되지 않았습니다.");
   }
-  globalForMemory.memoryComments ??= [];
+  globalForMemory.memoryReviews ??= [];
   globalForMemory.memoryNextId ??= 1;
   return globalForMemory as Required<typeof globalForMemory>;
 }
 
+/** 최신순 */
 export function memoryList(pageSlug: string): Comment[] {
   return store()
-    .memoryComments.filter((c) => c.pageSlug === pageSlug)
-    .toReversed() // 최신순
-    .map(({ id, instagramId, content, createdAt }) => ({
+    .memoryReviews.filter((c) => c.pageSlug === pageSlug)
+    .toReversed()
+    .map(({ id, nickname, favoriteSong, content, snsConsent, createdAt }) => ({
       id,
-      instagramId,
+      nickname,
+      favoriteSong,
       content,
+      snsConsent,
       createdAt,
     }));
 }
 
 export function memoryCreate(input: Required<NewComment>): void {
   const s = store();
-  s.memoryComments.push({
+  s.memoryReviews.push({
     id: s.memoryNextId++,
-    instagramId: input.instagramId,
+    nickname: input.nickname,
+    favoriteSong: input.favoriteSong,
     content: input.content,
+    snsConsent: input.snsConsent,
     createdAt: new Date(),
     pageSlug: input.pageSlug,
   });
