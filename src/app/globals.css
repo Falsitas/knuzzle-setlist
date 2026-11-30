@@ -127,7 +127,7 @@
 }
 
 /*
- * 촛불 아이콘의 불꽃 일렁임 (src/components/candle-icon.tsx)
+ * 촛불 그림의 불꽃 일렁임 + 빛줄기 깜빡임 (src/components/candle-icon.tsx)
  * "동작 줄이기" 설정을 켠 기기에서는 멈춰 있습니다.
  */
 .candle-icon__flame {
@@ -138,9 +138,16 @@
   .candle-icon__flame {
     animation: candle-flicker 2.4s ease-in-out infinite;
   }
+  .candle-icon__rays {
+    animation: candle-rays 2.4s ease-in-out infinite;
+  }
 }
 @keyframes candle-flicker {
   0%, 100% { transform: rotate(-3deg) scale(1, 1); }
   30% { transform: rotate(2deg) scale(0.94, 1.07); }
   60% { transform: rotate(-1.5deg) scale(1.04, 0.96); }
+}
+@keyframes candle-rays {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
