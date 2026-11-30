@@ -16,20 +16,20 @@ export async function CommentList() {
 
   return (
     <>
-      <h2 id="comments-heading" className="font-heading text-2xl font-semibold">
-        댓글 <span className="text-primary">{comments.length}</span>
+      <h2 id="reviews-heading" className="font-heading text-2xl font-semibold">
+        후기 <span className="text-primary">{comments.length}</span>
       </h2>
       <Separator className="mt-4" />
 
       {isUsingMemoryStore() && (
         <p className="mt-4 border border-primary/40 px-3 py-2 text-xs text-primary">
-          DATABASE_URL 이 없어 임시 메모리 저장소를 쓰는 중이에요. 서버를 재시작하면 댓글이 사라집니다.
+          DATABASE_URL 이 없어 임시 메모리 저장소를 쓰는 중이에요. 서버를 재시작하면 후기가 사라집니다.
         </p>
       )}
 
       {comments.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          첫 댓글을 남겨보세요.
+          첫 후기를 남겨보세요.
         </p>
       ) : (
         <ul>

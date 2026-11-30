@@ -9,6 +9,7 @@ import { addComment, type CommentFormState } from "../actions";
 import { COMMENT_LIMITS } from "../validation";
 
 const initialState: CommentFormState = {
+  ok: true,
   message: "",
   fields: { instagramId: "", content: "" },
   key: 0,
@@ -43,7 +44,7 @@ export function CommentForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="content">댓글</Label>
+        <Label htmlFor="content">후기</Label>
         <Textarea
           id="content"
           name="content"
@@ -61,7 +62,10 @@ export function CommentForm() {
       </div>
 
       {state.message && (
-        <p aria-live="polite" className="text-sm text-destructive">
+        <p
+          aria-live="polite"
+          className={`text-sm ${state.ok ? "text-muted-foreground" : "text-destructive"}`}
+        >
           {state.message}
         </p>
       )}

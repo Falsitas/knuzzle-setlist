@@ -25,6 +25,7 @@ function store() {
 export function memoryList(pageSlug: string): Comment[] {
   return store()
     .memoryComments.filter((c) => c.pageSlug === pageSlug)
+    .toReversed() // 최신순
     .map(({ id, instagramId, content, createdAt }) => ({
       id,
       instagramId,

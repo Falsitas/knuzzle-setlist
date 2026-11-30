@@ -1,45 +1,29 @@
-import { Suspense } from "react";
 import Link from "next/link";
-import { PenLine } from "lucide-react";
-import { PageHeader } from "@/components/page-header";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { CommentList } from "@/features/comments/components/comment-list";
-import { Setlist } from "@/features/setlist/components/setlist";
-import { sections, show } from "@/features/setlist/data";
+import { show } from "@/features/setlist/data";
+import { parts } from "@/features/setlist/parts";
 
-export default function Page() {
+/** 대문 페이지: 로고 + 공연 정보 + 각 페이지로 가는 링크 */
+export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-md px-5 pb-16 pt-12">
-      <PageHeader eyebrow="Setlist" title={show.title}>
-        <p>{show.date}</p>
-        <p>{show.venue}</p>
-      </PageHeader>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center px-5 py-16 text-center">
+      <Logo className="h-auto w-full" />
 
-      <Setlist sections={sections} />
+      <h1 className="mt-8 font-heading text-4xl font-semibold leading-tight">{show.title}</h1>
+      <p className="mt-3 text-sm text-muted-foreground">{show.date}</p>
+      <p className="text-sm text-muted-foreground">{show.venue}</p>
 
-      <section id="comments" className="mt-14 scroll-mt-6" aria-labelledby="comments-heading">
-        <Suspense
-          fallback={
-            <>
-              <h2 id="comments-heading" className="font-heading text-2xl font-semibold">
-                댓글
-              </h2>
-              <Separator className="mb-2 mt-4" />
-              <p className="py-8 text-center text-sm text-muted-foreground">불러오는 중…</p>
-            </>
-          }
-        >
-          <CommentList />
-        </Suspense>
-
-        <Button asChild size="lg" className="mt-8 w-full">
-          <Link href="/write">
-            <PenLine data-icon="inline-start" />
-            댓글 쓰기
-          </Link>
+      <nav aria-label="페이지 이동" className="mt-12 flex w-full flex-col gap-3">
+        {parts.map((part) => (
+          <Button key={part.href} asChild size="lg" variant="outline" className="w-full">
+            <Link href={part.href}>{part.title} 셋리스트</Link>
+          </Button>
+        ))}
+        <Button asChild size="lg" className="w-full">
+          <Link href="/reviews">공연 후기</Link>
         </Button>
-      </section>
+      </nav>
     </main>
   );
 }
