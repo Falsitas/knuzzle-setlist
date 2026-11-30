@@ -14,5 +14,7 @@ export type Song = {
 
 export type SetlistSection = {
   title: string;
+  /** 대문 버튼에 보일 설명 (선택). 없으면 "1부 공연곡 확인하기" 처럼 표시 */
+  description?: string;
   songs: Song[];
 };

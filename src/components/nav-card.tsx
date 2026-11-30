@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { ChevronRight, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/**
+ * 대문 페이지의 큰 이동 버튼.
+ * [아이콘]  제목            [>]
+ *           설명
+ * - outline : 어두운 배경 + 주황빛 테두리 (셋리스트)
+ * - primary : 주황색으로 채운 강조 버튼 (후기 이벤트)
+ */
+export function NavCard({
+  href,
+  icon: Icon,
+  title,
+  description,
+  variant = "outline",
+}: {
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  description?: string;
+  variant?: "outline" | "primary";
+}) {
+  const primary = variant === "primary";
+
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group flex w-full items-center gap-4 rounded-2xl border px-5 py-5 text-left transition-colors",
+        "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        primary
+          ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
+          : "border-primary/35 bg-card/40 text-foreground hover:border-primary/70 hover:bg-card",
+      )}
+    >
+      <Icon
+        aria-hidden="true"
+        strokeWidth={primary ? 2.25 : 2}
+        className={cn("size-7 shrink-0", primary ? "text-primary-foreground" : "text-primary")}
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="text-xl font-bold leading-tight">{title}</span>
+        {description && (
+          <span
+            className={cn(
+              "text-sm leading-snug",
+              primary ? "text-primary-foreground/80" : "text-muted-foreground",
+            )}
+          >
+            {description}
+          </span>
+        )}
+      </span>
+      <ChevronRight
+        aria-hidden="true"
+        className={cn(
+          "size-5 shrink-0 transition-transform group-hover:translate-x-0.5",
+          primary ? "text-primary-foreground" : "text-foreground/80",
+        )}
+      />
+    </Link>
+  );
+}
