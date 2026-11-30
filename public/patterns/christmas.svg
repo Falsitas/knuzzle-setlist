@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <!--
+    크리스마스 소품 배경 타일 (3×3 바둑판, 칸마다 120px).
+    이 타일이 반복되어 페이지 배경 전체를 채웁니다. (globals.css 의 body 배경)
+    배치:  초     트리      선물
+           눈송이  오너먼트   종
+           별     지팡이사탕  초
+    초는 대각선으로 두 번 넣어서, 반복될 때 계속 이어 보이게 했습니다.
+    밝기는 맨 아래 <g opacity> 값으로 조절합니다.
+  -->
+  <defs>
+    <!-- 모든 아이콘은 48×48 상자 기준 -->
+    <g id="candle">
+      <path d="M24 5 C29 10 29 15 24 18 C19 15 19 10 24 5 Z" fill="#ffc266" fill-opacity="0.9" stroke="none"/>
+      <path d="M24 9 C26 12 26 14 24 16 C22 14 22 12 24 9 Z" fill="#fff3d6" fill-opacity="0.9" stroke="none"/>
+      <path d="M24 18 V21"/>
+      <path d="M17 21 H31 V41 H17 Z"/>
+      <path d="M17 25 C19 25 19 29 21 29 C23 29 23 25 25 25"/>
+      <path d="M11 44 H37"/>
+      <path d="M14 41 H34"/>
+    </g>
+    <g id="tree">
+      <path d="M24 4 L35 17 H29 L38 29 H31 L40 41 H8 L17 29 H10 L19 17 H13 Z"/>
+      <path d="M21 41 V46 H27 V41"/>
+      <circle cx="21" cy="24" r="1.6" fill="#ff7a1a" stroke="none"/>
+      <circle cx="28" cy="34" r="1.6" fill="#ff7a1a" stroke="none"/>
+      <circle cx="18" cy="35" r="1.6" fill="#ff7a1a" stroke="none"/>
+    </g>
+    <g id="gift">
+      <path d="M8 21 H40 V43 H8 Z"/>
+      <path d="M6 15 H42 V21 H6 Z"/>
+      <path d="M24 15 V43"/>
+      <path d="M24 15 C19 6 11 9 17 15"/>
+      <path d="M24 15 C29 6 37 9 31 15"/>
+    </g>
+    <g id="snowflake">
+      <path d="M24 5 V43 M7.5 14.5 L40.5 33.5 M40.5 14.5 L7.5 33.5"/>
+      <path d="M19 9 L24 13 L29 9 M19 39 L24 35 L29 39"/>
+      <path d="M8.5 21 L13 18.5 L12 13 M39.5 27 L35 29.5 L36 35"/>
+      <path d="M39.5 21 L35 18.5 L36 13 M8.5 27 L13 29.5 L12 35"/>
+    </g>
+    <g id="ornament">
+      <circle cx="24" cy="29" r="14"/>
+      <path d="M20 11 H28 V15 H20 Z"/>
+      <path d="M24 11 C21 6 27 4 26 9"/>
+      <path d="M10.5 26 C17 30 31 30 37.5 26"/>
+      <path d="M11 33 C17 37 31 37 37 33"/>
+    </g>
+    <g id="bell">
+      <path d="M13 35 C13 22 17 12 24 12 C31 12 35 22 35 35 Z"/>
+      <path d="M10 35 H38"/>
+      <circle cx="24" cy="39" r="3"/>
+      <path d="M24 12 V8"/>
+      <path d="M24 8 C18 4 14 8 17 10 M24 8 C30 4 34 8 31 10"/>
+    </g>
+    <g id="star">
+      <path d="M24 5 L29 18 L43 18.5 L32 27 L36 41 L24 33 L12 41 L16 27 L5 18.5 L19 18 Z"/>
+      <path d="M24 13 L24 25"/>
+    </g>
+    <g id="candycane">
+      <path d="M30 44 V17 C30 8 18 8 18 16" stroke-width="5"/>
+      <path d="M27.5 20 L32.5 17 M27.5 28 L32.5 25 M27.5 36 L32.5 33 M27.5 42 L32 40" stroke="#0a0a0a" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <g opacity="0.17" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1행 -->
+    <use href="#candle" transform="translate(36 36)"/>
+    <use href="#tree" transform="translate(156 36)"/>
+    <use href="#gift" transform="translate(276 36) rotate(-8 24 24)"/>
+    <!-- 2행 -->
+    <use href="#snowflake" transform="translate(36 156)"/>
+    <use href="#ornament" transform="translate(156 156) rotate(6 24 24)"/>
+    <use href="#bell" transform="translate(276 156) rotate(-10 24 24)"/>
+    <!-- 3행 -->
+    <use href="#star" transform="translate(36 276) rotate(8 24 24)"/>
+    <use href="#candycane" transform="translate(156 276) rotate(-6 24 24)"/>
+    <use href="#candle" transform="translate(276 276)"/>
+  </g>
+</svg>

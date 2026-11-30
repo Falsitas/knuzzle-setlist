@@ -112,6 +112,14 @@
   body {
     @apply bg-background text-foreground;
     -webkit-tap-highlight-color: transparent;
+    /*
+     * 크리스마스 소품 바둑판 배경 (public/patterns/christmas.svg).
+     * 밝기는 SVG 안의 opacity, 소품 간격은 background-size 로 조절합니다.
+     */
+    background-image: url("/patterns/christmas.svg");
+    background-size: 270px 270px;
+    background-repeat: repeat;
+    background-position: center top;
   }
   html {
     @apply font-sans;
