@@ -63,7 +63,7 @@
   /* 셋리스트 페이지 전용 손글씨 (src/features/setlist/fonts.ts) */
   --font-setlist-title: var(--font-yeon-sung), var(--font-noto-sans-kr), cursive;
   --font-setlist-note: var(--font-gaegu), var(--font-noto-sans-kr), cursive;
-  --font-setlist-display: var(--font-chewy), var(--font-yeon-sung), cursive;
+  --font-setlist-display: var(--font-permanent-marker), var(--font-yeon-sung), cursive;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
