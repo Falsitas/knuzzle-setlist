@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Setlist
 
-## Getting Started
+모바일용 셋리스트 페이지 + 하단 댓글. Next.js 16 (App Router) + PostgreSQL, 배포는 Vercel + Supabase.
 
-First, run the development server:
+## 구조
 
-```bash
+| 파일 | 역할 |
+|---|---|
+| `src/data/setlist.ts` | 공연 정보와 곡 목록 (여기만 고치면 셋리스트 변경) |
+| `src/app/page.tsx` | 메인 페이지 |
+| `src/components/CommentList.tsx` | 댓글 목록 (서버 컴포넌트) |
+| `src/components/CommentForm.tsx` | 댓글 입력 폼 (클라이언트 컴포넌트) |
+| `src/app/actions.ts` | 댓글 등록 Server Action (입력값 검증) |
+| `src/lib/comments.ts` | 댓글 DB 로직. 나중에 백엔드를 분리하면 이 파일만 교체 |
+| `src/lib/db.ts` | Postgres 연결 |
+| `src/app/globals.css` | 색 테마 (`@theme` 의 색상값) |
+| `db/schema.sql` | 댓글 테이블 생성 SQL |
+
+## 로컬 실행
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 확인합니다. `DATABASE_URL` 이 없으면 메모리 저장소를 써서 DB 없이도 동작하고, 서버를 재시작하면 댓글이 사라집니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+실제 DB로 테스트하려면 `.env.example` 을 `.env.local` 로 복사하고 `DATABASE_URL` 을 채우세요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 배포
 
-## Learn More
+### 1. Supabase
 
-To learn more about Next.js, take a look at the following resources:
+1. 프로젝트를 만듭니다 (Region: Northeast Asia (Seoul) 권장).
+2. **SQL Editor** 에서 `db/schema.sql` 내용을 실행합니다.
+3. **Connect** 버튼 → **Transaction pooler** 연결 문자열(포트 `6543`)을 복사하고, `[YOUR-PASSWORD]` 를 DB 비밀번호로 바꿉니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. 이 저장소를 GitHub 에 올리고 Vercel 에서 Import 합니다.
+2. **Environment Variables** 에 `DATABASE_URL` = (위에서 복사한 연결 문자열) 을 추가합니다.
+3. Deploy.
 
-## Deploy on Vercel
+프로덕션에서 `DATABASE_URL` 이 없으면 메모리 저장소로 넘어가지 않고 에러가 납니다 (댓글이 조용히 사라지는 것을 막기 위함).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 댓글 관련 현재 상태
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 로그인 없이 닉네임 + 내용으로 작성 (닉네임 20자, 내용 500자 제한)
+- 스팸 방지는 숨김 필드(honeypot)만 있음. 스팸이 늘면 Cloudflare Turnstile 이나 요청 횟수 제한을 추가하세요.
+- 삭제/수정 기능 없음. 지금은 Supabase 대시보드 Table Editor 에서 직접 지웁니다.
