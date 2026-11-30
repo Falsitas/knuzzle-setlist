@@ -7,9 +7,10 @@
 | 파일 | 역할 |
 |---|---|
 | `src/data/setlist.ts` | 공연 정보와 곡 목록 (여기만 고치면 셋리스트 변경) |
-| `src/app/page.tsx` | 메인 페이지 |
+| `src/app/page.tsx` | 메인 페이지 (셋리스트 + 댓글 목록 + "댓글 쓰기" 버튼) |
+| `src/app/write/page.tsx` | 댓글 작성 페이지 (`/write`) |
 | `src/components/CommentList.tsx` | 댓글 목록 (서버 컴포넌트) |
-| `src/components/CommentForm.tsx` | 댓글 입력 폼 (클라이언트 컴포넌트) |
+| `src/components/CommentForm.tsx` | 댓글 입력 폼: 인스타 아이디 + 내용 (클라이언트 컴포넌트) |
 | `src/app/actions.ts` | 댓글 등록 Server Action (입력값 검증) |
 | `src/lib/comments.ts` | 댓글 DB 로직. 나중에 백엔드를 분리하면 이 파일만 교체 |
 | `src/lib/db.ts` | Postgres 연결 |
@@ -45,6 +46,10 @@ http://localhost:3000 에서 확인합니다. `DATABASE_URL` 이 없으면 메�
 
 ## 댓글 관련 현재 상태
 
-- 로그인 없이 닉네임 + 내용으로 작성 (닉네임 20자, 내용 500자 제한)
+- 로그인 없이 인스타그램 아이디 + 내용으로 작성 (내용 500자 제한)
+  - 아이디는 앞의 `@` 를 떼고 소문자로 저장, 인스타 규칙(영문/숫자/`.`/`_`, 30자)으로 검사
+  - 목록에서 `@아이디` 를 누르면 인스타 프로필로 이동
+  - **본인 인증은 하지 않음.** 다른 사람 아이디를 입력해도 막을 수 없음
+- 등록 후 메인 페이지의 댓글 위치(`/#comments`)로 돌아감
 - 스팸 방지는 숨김 필드(honeypot)만 있음. 스팸이 늘면 Cloudflare Turnstile 이나 요청 횟수 제한을 추가하세요.
 - 삭제/수정 기능 없음. 지금은 Supabase 대시보드 Table Editor 에서 직접 지웁니다.

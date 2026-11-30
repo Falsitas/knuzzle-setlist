@@ -1,11 +1,12 @@
 -- Supabase 대시보드 > SQL Editor 에 붙여넣고 실행하세요.
 
 create table if not exists comments (
-  id          bigint generated always as identity primary key,
-  page_slug   text        not null default 'main',
-  author      text        not null check (char_length(author) between 1 and 20),
-  content     text        not null check (char_length(content) between 1 and 500),
-  created_at  timestamptz not null default now()
+  id            bigint generated always as identity primary key,
+  page_slug     text        not null default 'main',
+  -- 인스타그램 아이디 (@ 제외, 소문자로 저장). 본인 인증은 하지 않음.
+  instagram_id  text        not null check (instagram_id ~ '^[a-z0-9._]{1,30}$'),
+  content       text        not null check (char_length(content) between 1 and 500),
+  created_at    timestamptz not null default now()
 );
 
 create index if not exists comments_page_created_idx

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { sections, show } from "@/data/setlist";
 import { CommentList } from "@/components/CommentList";
-import { CommentForm } from "@/components/CommentForm";
 
 // 섹션이 바뀌어도 곡 번호가 이어지도록 시작 번호를 미리 계산
 const sectionStarts = sections.map((_, i) =>
@@ -49,7 +49,7 @@ export default function Page() {
         </section>
       ))}
 
-      <section className="mt-12" aria-labelledby="comments-heading">
+      <section id="comments" className="mt-12 scroll-mt-6" aria-labelledby="comments-heading">
         <Suspense
           fallback={
             <>
@@ -62,7 +62,12 @@ export default function Page() {
         >
           <CommentList />
         </Suspense>
-        <CommentForm />
+        <Link
+          href="/write"
+          className="mt-6 block rounded-xl bg-accent py-3 text-center text-sm font-semibold text-black active:bg-accent-strong"
+        >
+          댓글 쓰기
+        </Link>
       </section>
     </main>
   );

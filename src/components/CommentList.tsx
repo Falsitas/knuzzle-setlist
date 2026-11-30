@@ -32,9 +32,14 @@ export async function CommentList() {
           {comments.map((c) => (
             <li key={c.id} className="border-b border-line py-4">
               <div className="flex items-baseline justify-between gap-3">
-                <span className="truncate text-sm font-semibold text-accent-strong">
-                  {c.author}
-                </span>
+                <a
+                  href={`https://www.instagram.com/${c.instagramId}/`}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="truncate text-sm font-semibold text-accent-strong"
+                >
+                  @{c.instagramId}
+                </a>
                 <time
                   dateTime={c.createdAt.toISOString()}
                   className="shrink-0 text-xs text-muted"

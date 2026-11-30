@@ -9,15 +9,27 @@ import { getSql } from "./db";
 
 export type Comment = {
   id: number;
-  author: string;
+  instagramId: string;
   content: string;
   createdAt: Date;
 };
 
 export const COMMENT_LIMITS = {
-  author: 20,
+  instagramId: 30,
   content: 500,
 } as const;
+
+/**
+ * 인스타그램 아이디 정리 + 검사.
+ * 앞의 @ 와 공백을 지우고 소문자로 바꾼 뒤, 인스타 규칙(영문/숫자/./_, 30자 이내,
+ * 마침표로 시작·끝나거나 연속 불가)에 맞으면 반환하고 아니면 null.
+ */
+export function normalizeInstagramId(raw: string): string | null {
+  const id = raw.trim().replace(/^@+/, "").toLowerCase();
+  if (!/^[a-z0-9._]{1,30}$/.test(id)) return null;
+  if (id.startsWith(".") || id.endsWith(".") || id.includes("..")) return null;
+  return id;
+}
 
 // ---- 로컬 개발용 메모리 저장소 (DATABASE_URL 이 없을 때만 사용) ----
 const globalForMemory = globalThis as unknown as {
@@ -46,11 +58,18 @@ export async function listComments(pageSlug = "main"): Promise<Comment[]> {
   if (!sql) {
     return memoryStore()
       .memoryComments!.filter((c) => c.pageSlug === pageSlug)
-      .map(({ id, author, content, createdAt }) => ({ id, author, content, createdAt }));
+      .map(({ id, instagramId, content, createdAt }) => ({
+        id,
+        instagramId,
+        content,
+        createdAt,
+      }));
   }
 
-  const rows = await sql<{ id: string; author: string; content: string; created_at: Date }[]>`
-    select id, author, content, created_at
+  const rows = await sql<
+    { id: string; instagram_id: string; content: string; created_at: Date }[]
+  >`
+    select id, instagram_id, content, created_at
     from comments
     where page_slug = ${pageSlug}
     order by created_at asc, id asc
@@ -58,14 +77,14 @@ export async function listComments(pageSlug = "main"): Promise<Comment[]> {
   `;
   return rows.map((r) => ({
     id: Number(r.id),
-    author: r.author,
+    instagramId: r.instagram_id,
     content: r.content,
     createdAt: r.created_at,
   }));
 }
 
 export async function createComment(input: {
-  author: string;
+  instagramId: string;
   content: string;
   pageSlug?: string;
 }): Promise<void> {
@@ -76,7 +95,7 @@ export async function createComment(input: {
     const store = memoryStore();
     store.memoryComments!.push({
       id: store.memoryNextId!++,
-      author: input.author,
+      instagramId: input.instagramId,
       content: input.content,
       createdAt: new Date(),
       pageSlug,
@@ -85,7 +104,7 @@ export async function createComment(input: {
   }
 
   await sql`
-    insert into comments (page_slug, author, content)
-    values (${pageSlug}, ${input.author}, ${input.content})
+    insert into comments (page_slug, instagram_id, content)
+    values (${pageSlug}, ${input.instagramId}, ${input.content})
   `;
 }
