@@ -5,7 +5,7 @@ import {
   Noto_Serif_KR,
   Playfair_Display,
 } from "next/font/google";
-import { show } from "@/data/setlist";
+import { show } from "@/features/setlist/data";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 

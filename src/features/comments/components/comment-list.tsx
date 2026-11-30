@@ -1,5 +1,5 @@
-import { isUsingMemoryStore, listComments } from "@/lib/comments";
 import { Separator } from "@/components/ui/separator";
+import { isUsingMemoryStore, listComments } from "../service";
 
 const dateFormat = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",

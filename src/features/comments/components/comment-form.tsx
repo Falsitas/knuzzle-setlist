@@ -1,14 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { addComment, type CommentFormState } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-
-const INSTAGRAM_ID_MAX = 30;
-const CONTENT_MAX = 500;
+import { addComment, type CommentFormState } from "../actions";
+import { COMMENT_LIMITS } from "../validation";
 
 const initialState: CommentFormState = {
   message: "",
@@ -33,7 +31,7 @@ export function CommentForm() {
             name="instagramId"
             defaultValue={state.fields.instagramId}
             placeholder="instagram_id"
-            maxLength={INSTAGRAM_ID_MAX + 1 /* 앞에 @ 를 붙여 입력해도 허용 */}
+            maxLength={COMMENT_LIMITS.instagramId + 1 /* 앞에 @ 를 붙여 입력해도 허용 */}
             required
             autoCapitalize="none"
             autoCorrect="off"
@@ -51,7 +49,7 @@ export function CommentForm() {
           name="content"
           defaultValue={state.fields.content}
           placeholder="공연 어땠나요?"
-          maxLength={CONTENT_MAX}
+          maxLength={COMMENT_LIMITS.content}
           required
           className="min-h-32"
         />

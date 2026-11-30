@@ -1,11 +1,8 @@
 "use server";
 
 import { redirect, RedirectType } from "next/navigation";
-import {
-  COMMENT_LIMITS,
-  createComment,
-  normalizeInstagramId,
-} from "@/lib/comments";
+import { createComment } from "./service";
+import { COMMENT_LIMITS, normalizeInstagramId } from "./validation";
 
 export type CommentFormState = {
   message: string;

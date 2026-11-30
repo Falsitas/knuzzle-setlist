@@ -4,20 +4,44 @@
 
 ## 구조
 
-| 파일 | 역할 |
-|---|---|
-| `src/data/setlist.ts` | 공연 정보와 곡 목록 (여기만 고치면 셋리스트 변경) |
-| `src/app/page.tsx` | 메인 페이지 (셋리스트 + 댓글 목록 + "댓글 쓰기" 버튼) |
-| `src/app/write/page.tsx` | 댓글 작성 페이지 (`/write`) |
-| `src/components/CommentList.tsx` | 댓글 목록 (서버 컴포넌트) |
-| `src/components/CommentForm.tsx` | 댓글 입력 폼: 인스타 아이디 + 내용 (클라이언트 컴포넌트) |
-| `src/app/actions.ts` | 댓글 등록 Server Action (입력값 검증) |
-| `src/lib/comments.ts` | 댓글 DB 로직. 나중에 백엔드를 분리하면 이 파일만 교체 |
-| `src/lib/db.ts` | Postgres 연결 |
-| `src/app/globals.css` | 색 테마 (`:root` 의 shadcn 색 변수, 검정 + 주황) |
-| `src/app/layout.tsx` | 폰트 (영문 Sera 폰트 + 한글 Noto Sans KR / Noto Serif KR) |
-| `src/components/ui/*` | shadcn/ui 컴포넌트 (Sera 스타일, 직접 수정 가능) |
-| `db/schema.sql` | 댓글 테이블 생성 SQL |
+기능(feature) 단위로 나눕니다. `app/` 은 라우팅만, 실제 화면과 로직은 `features/` 에 둡니다.
+
+```
+db/
+  schema.sql                 댓글 테이블 생성 SQL
+src/
+  app/                       라우팅 (페이지는 features 를 조립만 함)
+    layout.tsx               폰트, 메타데이터
+    globals.css              색 테마 (:root 의 shadcn 변수, 검정 + 주황)
+    page.tsx                 /       셋리스트 + 댓글 목록
+    write/page.tsx           /write  댓글 작성
+  features/
+    setlist/
+      data.ts                공연 정보와 곡 목록 (여기만 고치면 셋리스트 변경)
+      types.ts
+      components/setlist.tsx
+    comments/
+      actions.ts             등록 Server Action ("use server")
+      service.ts             DB 조회/저장 (server-only). 백엔드 분리 시 이 파일만 교체
+      memory-store.ts        DATABASE_URL 없을 때 쓰는 로컬 개발용 저장소
+      validation.ts          입력 규칙 (서버·클라이언트 공용)
+      types.ts
+      components/comment-list.tsx, comment-form.tsx
+  components/
+    page-header.tsx          여러 페이지 공용 컴포넌트
+    ui/                      shadcn/ui 컴포넌트 (Sera 스타일, 직접 수정 가능)
+  lib/
+    db.ts                    Postgres 연결
+    utils.ts                 cn() 등 공용 유틸
+```
+
+### 규칙
+
+- **새 기능**은 `src/features/<기능>/` 폴더를 만들고 같은 구성(actions, service, types, components)을 따릅니다.
+- **페이지**(`app/**/page.tsx`)에는 로직을 넣지 않고 features 의 컴포넌트를 조립만 합니다.
+- **DB 접근**은 각 기능의 `service.ts` 에서만 합니다 (`import "server-only"`).
+- **여러 기능이 같이 쓰는 것**만 `src/components`, `src/lib` 로 올립니다.
+- 파일 이름은 shadcn 과 맞춰 **kebab-case** (`comment-form.tsx`), 컴포넌트 이름은 PascalCase.
 
 ## UI
 

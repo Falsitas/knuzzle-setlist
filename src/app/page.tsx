@@ -1,61 +1,22 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { PenLine } from "lucide-react";
-import { sections, show } from "@/data/setlist";
-import { CommentList } from "@/components/CommentList";
-import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-
-// 섹션이 바뀌어도 곡 번호가 이어지도록 시작 번호를 미리 계산
-const sectionStarts = sections.map((_, i) =>
-  sections.slice(0, i).reduce((sum, s) => sum + s.songs.length, 1),
-);
+import { CommentList } from "@/features/comments/components/comment-list";
+import { Setlist } from "@/features/setlist/components/setlist";
+import { sections, show } from "@/features/setlist/data";
 
 export default function Page() {
   return (
     <main className="mx-auto w-full max-w-md px-5 pb-16 pt-12">
-      <header className="mb-10">
-        <Badge className="text-primary">Setlist</Badge>
-        <h1 className="mt-3 font-heading text-4xl font-semibold leading-tight">
-          {show.title}
-        </h1>
-        <Separator className="my-5 bg-primary" />
-        <p className="text-sm text-muted-foreground">{show.date}</p>
-        <p className="text-sm text-muted-foreground">{show.venue}</p>
-      </header>
+      <PageHeader eyebrow="Setlist" title={show.title}>
+        <p>{show.date}</p>
+        <p>{show.venue}</p>
+      </PageHeader>
 
-      {sections.map((section, sectionIndex) => (
-        <section key={section.title} className="mb-10">
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary">
-            {section.title}
-          </h2>
-          <ol>
-            {section.songs.map((song, songIndex) => {
-              const index = sectionStarts[sectionIndex] + songIndex;
-              return (
-                <li
-                  key={`${section.title}-${song.title}`}
-                  className="flex items-baseline gap-4 border-b py-3.5"
-                >
-                  {/* Playfair 기본 숫자는 높이가 들쭉날쭉한 old-style 라서 lining 으로 맞춤 */}
-                  <span className="w-6 shrink-0 text-right font-heading text-sm lining-nums tabular-nums text-primary">
-                    {String(index).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1">
-                    <span className="block text-base">{song.title}</span>
-                    {song.note && (
-                      <span className="block text-xs text-muted-foreground">
-                        {song.note}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+      <Setlist sections={sections} />
 
       <section id="comments" className="mt-14 scroll-mt-6" aria-labelledby="comments-heading">
         <Suspense
