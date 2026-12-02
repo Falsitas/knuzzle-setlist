@@ -78,6 +78,17 @@ http://localhost:3000 에서 확인합니다. `DATABASE_URL` 이 없으면 메�
 
 실제 DB로 테스트하려면 `.env.example` 을 `.env.local` 로 복사하고 `DATABASE_URL` 을 채우세요.
 
+### 환경변수
+
+| 이름 | 용도 | 비워두면 |
+|---|---|---|
+| `DATABASE_URL` | Supabase Postgres 연결 문자열 | 개발: 메모리 저장소 / 배포: 에러 |
+| `DONATION_ACCOUNT` | 모든 페이지 하단 푸터의 후원 계좌 한 줄 (예: `OO은행 000-0000-0000 (예금주 OOO)`) | 푸터가 나오지 않음 (개발 중에는 자리 안내만 표시) |
+
+- 둘 다 `.env` / `.env.local` (git 에 올라가지 않음) 과 Vercel 환경변수에만 넣습니다.
+- `DONATION_ACCOUNT` 는 페이지에 그대로 표시되는 값이라 방문자에게는 보입니다. 저장소에 남기지 않기 위해 환경변수로 둔 것입니다.
+- 페이지는 빌드 때 미리 만들어지므로 `DONATION_ACCOUNT` 를 바꾸면 다시 빌드(배포)해야 반영됩니다.
+
 ## 배포
 
 ### 1. Supabase
@@ -91,7 +102,7 @@ http://localhost:3000 에서 확인합니다. `DATABASE_URL` 이 없으면 메�
 ### 2. Vercel
 
 1. 이 저장소를 GitHub 에 올리고 Vercel 에서 Import 합니다.
-2. **Environment Variables** 에 `DATABASE_URL` = (위에서 복사한 연결 문자열) 을 추가합니다.
+2. **Environment Variables** 에 `DATABASE_URL` = (위에서 복사한 연결 문자열), `DONATION_ACCOUNT` = (후원 계좌 한 줄) 을 추가합니다.
 3. Deploy.
 
 프로덕션에서 `DATABASE_URL` 이 없으면 메모리 저장소로 넘어가지 않고 에러가 납니다 (후기가 조용히 사라지는 것을 막기 위함).
