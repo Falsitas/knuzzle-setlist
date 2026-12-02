@@ -11,7 +11,7 @@ const partIcons = [Music, Music2];
 /** 대문 페이지: 로고 + 공연 정보 + 각 페이지로 가는 링크 */
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center px-5 py-16 text-center">
+    <main className="mx-auto flex w-full max-w-md flex-col items-center px-5 pb-16 pt-16 text-center">
       <Logo className="h-auto w-full" />
 
       <h1 className="mt-8 font-heading text-4xl font-semibold leading-tight">{show.title}</h1>
