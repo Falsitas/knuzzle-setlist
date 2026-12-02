@@ -27,11 +27,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning: Grammarly 같은 브라우저 확장이 <html>/<body> 에 몰래 붙이는
+    // 속성(data-gr-ext-installed 등) 때문에 생기는 하이드레이션 경고를 무시합니다.
+    // 이 태그 자체의 속성 차이에만 적용되고, 안쪽 페이지 내용의 불일치는 그대로 잡아냅니다.
     <html
       lang="ko"
       className={cn("dark h-full antialiased", notoSansKr.variable)}
+      suppressHydrationWarning
     >
-      <body className="min-h-full font-sans">
+      <body className="min-h-full font-sans" suppressHydrationWarning>
         {children}
         <SiteFooter />
       </body>
